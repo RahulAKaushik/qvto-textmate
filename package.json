@@ -1,0 +1,33 @@
+{
+  "name": "qvto-textmate",
+  "displayName": "QVTo Syntax",
+  "description": "TextMate syntax grammar for Eclipse QVT Operational transformations",
+  "version": "0.1.0",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/tokenize.js"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "qvto",
+        "aliases": ["QVTo", "QVT Operational"],
+        "extensions": [".qvto"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "qvto",
+        "scopeName": "source.qvto",
+        "path": "./syntaxes/qvto.tmLanguage.json"
+      }
+    ]
+  }
+}

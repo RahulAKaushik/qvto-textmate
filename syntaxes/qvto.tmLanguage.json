@@ -1,0 +1,159 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "QVTo",
+  "scopeName": "source.qvto",
+  "fileTypes": ["qvto"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#quoted-identifiers" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#operators" },
+    { "include": "#types" }
+  ],
+  "repository": {
+    "quoted-identifiers": {
+      "name": "variable.other.quoted.qvto",
+      "begin": "(?<![\\w$])_'",
+      "end": "'",
+      "patterns": [{ "include": "#escapes" }]
+    },
+    "escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.qvto",
+          "match": "\\\\(?:[btnfr\"'\\\\]|[0-3][0-7]{2}|[0-7]{1,2})"
+        },
+        {
+          "name": "invalid.illegal.escape.qvto",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.qvto",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.line.double-slash.qvto",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.double-dash.qvto",
+          "match": "--.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.qvto",
+          "begin": "'",
+          "end": "'",
+          "patterns": [{ "include": "#escapes" }]
+        },
+        {
+          "name": "string.quoted.double.qvto",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "include": "#escapes" }]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.qvto",
+          "match": "(?<![\\w$])[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?![\\w$])"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "(?<![\\w$])(transformation|library|modeltype|class|enum|datatype|exception)\\s+([\\p{L}_][\\w$]*)(?!')",
+          "captures": {
+            "1": { "name": "storage.type.qvto" },
+            "2": { "name": "entity.name.type.qvto" }
+          }
+        },
+        {
+          "match": "(?<![\\w$])(mapping|query|helper|constructor)\\s+(?:[\\p{L}_][\\w$]*\\s*::\\s*)*([\\p{L}_][\\w$]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "storage.type.function.qvto" },
+            "2": { "name": "entity.name.function.qvto" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?<![\\w$])(assert)\\s+(error|warning|fatal)(?![\\w$])(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "keyword.control.qvto" },
+            "2": { "name": "keyword.control.assert-severity.qvto" }
+          }
+        },
+        {
+          "name": "storage.modifier.qvto",
+          "match": "(?<![\\w$])(?:abstract|blackbox|derived|intermediate|ordered|primitive|readonly|static)(?![\\w$])"
+        },
+        {
+          "name": "storage.type.qvto",
+          "match": "(?<![\\w$])(?:class|configuration|constructor|datatype|enum|exception|helper|library|literal|mapping|metamodel|modeltype|object|population|property|query|tag|transformation|typedef|var)(?![\\w$])"
+        },
+        {
+          "name": "keyword.control.qvto",
+          "match": "(?<![\\w$])(?:access|assert|break|case|collectOne|collectselect|collectselectOne|composes|compute|continue|default|disjuncts|do|elif|else|end|endif|except|extends|forEach|forOne|from|if|import|in|inherits|init|inout|invresolve|invresolveIn|invresolveone|invresolveoneIn|late|let|log|main|map|merges|new|opposites|out|raise|references|refines|rename|resolve|resolveIn|resolveone|resolveoneIn|return|selectOne|switch|then|try|uses|when|where|while|with|xcollect|xmap|xselect)(?![\\w$])"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.qvto",
+          "match": "(?<![\\w$])(?:true|false|null|invalid|unlimited)(?![\\w$])"
+        },
+        {
+          "name": "variable.language.qvto",
+          "match": "(?<![\\w$])(?:self|result|this)(?![\\w$])"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.qvto",
+          "match": "(?<![\\w$])(?:and|implies|not|or|xor)(?![\\w$])"
+        },
+        {
+          "name": "punctuation.separator.qvto",
+          "match": "<<|>>|::(?!=)"
+        },
+        {
+          "name": "keyword.operator.qvto",
+          "match": "(?:::=|:=|->|<>|!=|<=|>=|\\+=|\\.\\.\\.?|[+*/=<>-])"
+        },
+        {
+          "name": "punctuation.separator.qvto",
+          "match": "[.@~!?|]"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.qvto",
+          "match": "(?<![\\w$])(?:Bag|Boolean|Collection|Dict|Integer|List|OclAny|OclInvalid|OclVoid|OrderedSet|Real|Sequence|Set|String|Tuple|UnlimitedNatural)(?![\\w$])"
+        }
+      ]
+    }
+  }
+}
